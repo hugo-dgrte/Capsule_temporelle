@@ -1,0 +1,26 @@
+@use "../abstracts/index" as *;
+
+.bouton {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 3.25rem;
+    padding: 0 1.5rem;
+    border: 0;
+    border-radius: 0.5rem;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+
+    &--primaire {
+        background: $accent;
+        color: $papier;
+        box-shadow: 0 0.19rem 0 rgba($encre, 0.35);
+    }
+
+    &--secondaire {
+        background: $papier;
+        color: $encre;
+        border: 0.13rem solid $encre;
+    }
+}

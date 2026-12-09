@@ -1,0 +1,209 @@
+@use "../abstracts/index" as *;
+
+.creation {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    padding: 1.5rem 1.25rem 2.5rem;
+
+    &__intro {
+        display: flex;
+        flex-direction: column;
+        gap: 0.38rem;
+    }
+
+    &__titre {
+        font-size: 2.75rem;
+        line-height: 0.95;
+    }
+
+    &__texte {
+        font-size: 0.94rem;
+        line-height: 1.45;
+    }
+
+    @include desktop {
+        flex-direction: row;
+        align-items: flex-start;
+        gap: 5rem;
+        width: 100%;
+        max-width: 90rem;
+        margin: 0 auto;
+        padding: 4rem 5rem 6rem;
+
+        &__intro {
+            flex: 1;
+            gap: 1.25rem;
+        }
+
+        &__titre {
+            font-size: 4.5rem;
+            line-height: 0.9;
+        }
+
+        &__texte {
+            font-size: 1.13rem;
+            line-height: 1.55;
+        }
+    }
+}
+
+.formulaire {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 1.13rem;
+    padding: 2rem 1.25rem 1.25rem;
+    border-radius: 0.25rem;
+    background: $papier;
+    box-shadow: 0.13rem 0.5rem 0.88rem -0.13rem rgba($encre, 0.28);
+
+    &::before {
+        content: "";
+        position: absolute;
+        top: -0.88rem;
+        left: 50%;
+        width: 6.88rem;
+        height: 1.75rem;
+        margin-left: -3.44rem;
+        background: rgba($scotch, 0.95);
+        box-shadow: 0 0.06rem 0.13rem rgba(#000, 0.1);
+        transform: rotate(-2deg);
+    }
+
+    &__ligne {
+        display: flex;
+        flex-direction: column;
+        gap: 1.13rem;
+    }
+
+    @include desktop {
+        flex: 0 0 42.5rem;
+        gap: 1.25rem;
+        padding: 3rem 2.5rem 2.5rem;
+
+        &::before {
+            top: -1rem;
+            width: 8.75rem;
+            height: 2rem;
+            margin-left: -4.38rem;
+        }
+
+        &__ligne {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 1.25rem;
+            align-items: start;
+
+            &--bas {
+                align-items: end;
+            }
+        }
+    }
+}
+
+.champ {
+    display: flex;
+    flex-direction: column;
+    gap: 0.38rem;
+
+    &__label {
+        font-size: 0.88rem;
+        font-weight: 600;
+    }
+
+    &__input {
+        width: 100%;
+        min-height: 2.88rem;
+        padding: 0 0.88rem;
+        border: 0.1rem solid $liege-fonce;
+        border-radius: 0.5rem;
+        background: #FFFDF8;
+        color: $encre;
+        font-size: 0.94rem;
+
+        &:focus-visible {
+            outline: 0.13rem solid $accent;
+            outline-offset: 0.13rem;
+        }
+
+        &--zone {
+            min-height: 8.75rem;
+            padding: 0.75rem 0.88rem;
+            resize: vertical;
+        }
+    }
+
+    &__aide {
+        font-size: 0.75rem;
+        color: $encre-douce;
+    }
+
+    @include desktop {
+        &__input--zone {
+            min-height: 10rem;
+        }
+
+        &__aide {
+            margin-bottom: 0.75rem;
+            font-size: 0.81rem;
+            line-height: 1.4;
+        }
+    }
+}
+
+.themes {
+    min-width: 0;
+    border: 0;
+
+    &__legende {
+        margin-bottom: 0.5rem;
+    }
+
+    &__grille {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.63rem;
+    }
+
+    @include desktop {
+        &__grille {
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 0.75rem;
+        }
+    }
+}
+
+.theme {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 2.75rem;
+    padding: 0 0.75rem;
+    border: 0.06rem solid rgba($encre, 0.25);
+    border-radius: 0.5rem;
+    font-size: 0.88rem;
+    font-weight: 600;
+    cursor: pointer;
+
+    @each $nom, $couleur in $themes {
+        &--#{$nom} {
+            background: $couleur;
+        }
+    }
+
+    input {
+        width: 1rem;
+        height: 1rem;
+        accent-color: $encre;
+    }
+
+    &:has(input:checked) {
+        border: 0.13rem solid $encre;
+    }
+
+    @include desktop {
+        min-height: 2.88rem;
+        padding: 0 0.88rem;
+    }
+}

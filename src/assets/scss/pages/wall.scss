@@ -1,0 +1,129 @@
+@use "../abstracts/index" as *;
+
+.mur {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    padding: 1.5rem 1.25rem 3.5rem;
+
+    &__titre {
+        font-size: 3rem;
+    }
+
+    &__grille {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 2.5rem;
+        padding-top: 1rem;
+    }
+
+    @include tablette {
+        &__grille {
+            grid-template-columns: repeat(2, 1fr);
+        }
+    }
+
+    @include desktop {
+        padding: 3.5rem 5rem 6rem;
+        width: 100%;
+        max-width: 90rem;
+        margin: 0 auto;
+
+        &__titre {
+            font-size: 4.5rem;
+        }
+
+        &__grille {
+            grid-template-columns: repeat(4, 1fr);
+            gap: 3.5rem 1.5rem;
+        }
+    }
+}
+
+.filtres {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+
+    &__etat {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        min-width: 0;
+        border: 0;
+    }
+
+    &__legende {
+        float: left;
+        width: 100%;
+        font-size: 0.88rem;
+        font-weight: 600;
+    }
+
+    &__destinataire {
+        display: flex;
+        flex-direction: column;
+        gap: 0.38rem;
+        font-size: 0.88rem;
+        font-weight: 600;
+    }
+
+    &__select {
+        min-height: 2.88rem;
+        padding: 0 2.5rem 0 0.75rem;
+        border: 0.1rem solid $encre;
+        border-radius: 0.5rem;
+        background-color: $papier;
+        color: $encre;
+        font-weight: 500;
+        cursor: pointer;
+
+        &:focus-visible {
+            outline: 0.13rem solid $accent;
+            outline-offset: 0.13rem;
+        }
+
+        option {
+            background: $papier;
+            color: $encre;
+        }
+    }
+
+    @include desktop {
+        flex-direction: row;
+        align-items: flex-end;
+
+        &__select {
+            min-width: 15rem;
+        }
+    }
+}
+
+.filtre {
+    position: relative;
+    display: flex;
+    align-items: center;
+    min-height: 2.5rem;
+    padding: 0 1rem;
+    border: 0.1rem solid $encre;
+    border-radius: 62rem;
+    background: $papier;
+    font-size: 0.88rem;
+    font-weight: 600;
+    cursor: pointer;
+
+    input {
+        position: absolute;
+        opacity: 0;
+    }
+
+    &:has(input:checked) {
+        background: $encre;
+        color: $papier;
+    }
+
+    &:has(input:focus-visible) {
+        outline: 0.13rem solid $accent;
+        outline-offset: 0.13rem;
+    }
+}

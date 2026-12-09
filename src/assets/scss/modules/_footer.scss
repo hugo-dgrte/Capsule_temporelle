@@ -1,0 +1,29 @@
+@use "../abstracts/index" as *;
+
+.footer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 2rem 1.25rem;
+    background: $encre;
+    text-align: center;
+
+    &__nom {
+        font-family: $font-titre;
+        font-weight: 700;
+        font-size: 1.88rem;
+        line-height: 1;
+        color: $papier;
+    }
+
+    &__slogan {
+        font-size: 0.88rem;
+        color: $scotch;
+    }
+
+    &__copyright {
+        font-size: 0.75rem;
+        color: $liege;
+    }
+}

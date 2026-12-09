@@ -1,0 +1,28 @@
+// Couleurs
+$liege: #C9A67E;
+$liege-fonce: #A9845B;
+$papier: #FBF6EC;
+$encre: #2B2622;
+$encre-douce: #574D46;
+$accent: #B4533C;
+$scotch: #F3EBD8;
+
+// États
+$etat-scellee: #625B55;
+$etat-ouverte: #2F7A4A;
+
+// Thèmes
+$themes: (
+    souvenir: #D9C9F2,
+    objectif: #C5EBD2,
+    humour: #FFF0A6,
+    defi: #FFC8BE
+);
+
+// Polices
+$font-titre: 'Caveat', cursive;
+$font-texte: 'Inter', sans-serif;
+
+// Breakpoints
+$bp-tablette: 768px;
+$bp-desktop: 1024px;

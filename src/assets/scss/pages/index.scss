@@ -1,0 +1,172 @@
+@use "../abstracts/index" as *;
+
+.hero {
+    padding: 2rem 1.25rem;
+
+    &__feuille {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+        padding: 2.25rem 1.5rem 1.5rem;
+        background: $papier;
+        border-radius: 0.25rem;
+        box-shadow: 0.13rem 0.5rem 0.88rem -0.13rem rgba($encre, 0.28);
+
+        &::before {
+            content: "";
+            position: absolute;
+            top: -0.88rem;
+            left: 50%;
+            width: 6.88rem;
+            height: 1.75rem;
+            margin-left: -3.44rem;
+            background: rgba($scotch, 0.9);
+            box-shadow: 0 0.06rem 0.13rem rgba(#000, 0.08);
+            transform: rotate(2deg);
+        }
+    }
+
+    &__titre {
+        font-size: 2.88rem;
+    }
+
+    &__texte {
+        color: $encre-douce;
+    }
+
+    &__actions {
+        display: flex;
+        flex-direction: column;
+        gap: 0.75rem;
+    }
+
+    &__capsules {
+        display: none;
+    }
+
+    @include desktop {
+        display: flex;
+        align-items: center;
+        gap: 4rem;
+        padding: 5rem;
+        max-width: 90rem;
+        margin: 0 auto;
+
+        &__feuille {
+            flex: 1;
+            padding: 3.5rem 3rem 3rem;
+
+            &::before {
+                top: -1rem;
+                width: 8.75rem;
+                height: 2rem;
+                margin-left: -4.38rem;
+            }
+        }
+
+        &__capsules {
+            flex: 0 0 23.75rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.25rem;
+
+            .capsule:nth-child(odd) {
+                transform: rotate(4deg);
+            }
+
+            .capsule:nth-child(even) {
+                transform: rotate(-3deg);
+            }
+        }
+
+        &__titre {
+            font-size: 5rem;
+        }
+
+        &__actions {
+            flex-direction: row;
+        }
+    }
+}
+
+.etapes {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    padding: 1.5rem 1.25rem 2.5rem;
+
+    &__titre {
+        font-size: 2.13rem;
+    }
+
+    &__liste {
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 1.25rem;
+    }
+
+    @include desktop {
+        padding: 2.5rem 5rem 5rem;
+        width: 100%;
+        max-width: 90rem;
+        margin: 0 auto;
+
+        &__titre {
+            font-size: 3rem;
+        }
+
+        &__liste {
+            flex-direction: row;
+            gap: 2rem;
+        }
+    }
+}
+
+.etape {
+    display: flex;
+    align-items: center;
+    gap: 0.88rem;
+    padding: 1rem;
+    border-radius: 0.13rem;
+    box-shadow: 0.06rem 0.31rem 0.63rem -0.13rem rgba($encre, 0.22);
+
+    &:nth-child(odd) {
+        transform: rotate(-1.5deg);
+    }
+
+    &:nth-child(even) {
+        transform: rotate(1.2deg);
+    }
+
+    @each $nom, $couleur in $themes {
+        &--#{$nom} {
+            background: $couleur;
+        }
+    }
+
+    &__numero {
+        font-family: $font-titre;
+        font-weight: 700;
+        font-size: 2.75rem;
+        line-height: 1;
+        color: $accent;
+    }
+
+    &__titre {
+        font-weight: 700;
+    }
+
+    &__texte {
+        font-size: 0.88rem;
+        color: $encre-douce;
+    }
+
+    @include desktop {
+        flex: 1;
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 1.75rem;
+    }
+}
