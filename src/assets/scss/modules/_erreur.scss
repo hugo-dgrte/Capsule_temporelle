@@ -1,0 +1,13 @@
+@use "../abstracts/index" as *;
+
+.erreur {
+    font-size: 0.81rem;
+    font-weight: 500;
+    color: $erreur;
+
+    &--globale {
+        font-size: 0.94rem;
+        font-weight: 600;
+        color: $erreur;
+    }
+}

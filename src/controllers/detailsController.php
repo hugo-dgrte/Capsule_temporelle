@@ -1,7 +1,34 @@
 <?php
 
-$status = ($_GET['status'] ?? '') === 'ouverte' ? 'ouverte' : 'scellee';
+$capsules = new Models\Capsule();
+
+$capsule = false;
+$ouverte = false;
+$error = [];
+
+if (isset($_GET['id'])) {
+    try {
+        $capsules->setId($_GET['id']);
+    } catch (\Exception $e) {
+        $error['id'] = $e->getMessage();
+    }
+
+    if (empty($error)) {
+        $capsule = $capsules->getById();
+    } 
+
+	if (empty($capsule)) {
+        $error['global'] = 'Erreur : Capsule inconnue';
+    } else {
+        $ouverte = $capsule['jours_restants'] <= 0;
+	}
+
+} else {
+    $error['global'] = 'Erreur : Capsule inconnue';
+}
 
 render('details', false, [
-	'status' => $status,
+    'capsule' => $capsule,
+	'ouverte' => $ouverte,
+	'error' => $error,
 ]);

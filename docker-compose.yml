@@ -19,7 +19,7 @@ services:
     container_name: mysql-con
     image: mysql
     volumes:
-      - ./capsule_temporelle:/var/lib/mysql
+      - ${MYSQL_DATA:-./capsule_temporelle}:/var/lib/mysql
     environment:
       MYSQL_ROOT_PASSWORD: pw
       MYSQL_DATABASE: capsule_temporelle

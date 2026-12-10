@@ -127,6 +127,10 @@
             outline-offset: 0.13rem;
         }
 
+        .champ:has(.erreur) & {
+            border: 0.13rem solid $erreur;
+        }
+
         &--zone {
             min-height: 8.75rem;
             padding: 0.75rem 0.88rem;

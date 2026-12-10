@@ -13,6 +13,22 @@
   gap: 2.5rem;
   padding-top: 1rem;
 }
+.mur__vide {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  padding: 2.5rem 1.5rem;
+  border-radius: 0.25rem;
+  background: #FBF6EC;
+  box-shadow: 0.13rem 0.5rem 0.88rem -0.13rem rgba(43, 38, 34, 0.28);
+  text-align: center;
+}
+.mur__vide-texte {
+  font-family: "Caveat", cursive;
+  font-size: 1.88rem;
+  line-height: 1.1;
+}
 @media (min-width: 768px) {
   .mur__grille {
     grid-template-columns: repeat(2, 1fr);
@@ -38,6 +54,9 @@
   display: flex;
   flex-direction: column;
   gap: 1rem;
+}
+.filtres .bouton {
+  min-height: 2.88rem;
 }
 .filtres__etat {
   display: flex;
@@ -112,5 +131,3 @@
   outline: 0.13rem solid #B4533C;
   outline-offset: 0.13rem;
 }
-
-/*# sourceMappingURL=wall.css.map */

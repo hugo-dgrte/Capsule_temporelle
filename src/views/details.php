@@ -2,47 +2,29 @@
 
 <section class="detail">
     <a href="/wall" class="detail__retour">← Retour au mur</a>
-
+    <?php if(isset($error['global'])) : ?>
+    <p role="alert"><?= $error['global'] ?></p>
+    <? else : ?>
     <div class="detail__contenu">
-        <?php if ($status === 'ouverte') { ?>
-            <article class="capsule capsule--ouverte capsule--souvenir capsule--grande">
+            <article class="capsule capsule--<?= $ouverte ? 'ouverte' : 'scellee' ?> capsule--<?= classeTheme($capsule['id_theme']) ?> capsule--grande">
                 <div class="capsule__badges">
-                    <span class="capsule__theme">Souvenir</span>
-                    <span class="capsule__etat">Ouverte</span>
+                    <span class="capsule__theme"><?= $capsule['nom_theme'] ?></span>
+                    <span class="capsule__etat"><?= $ouverte ? 'Ouverte' : 'Scellée' ?></span>
                 </div>
-                <h1 class="capsule__titre">Mon premier jour de cours</h1>
-                <p class="capsule__meta">De Lina · Pour Camille</p>
-                <p class="capsule__message">Je ne connais encore personne et j’ai peur de ne pas suivre. Quand tu liras ce message, tu auras sûrement fait des progrès énormes.</p>
-                <p class="capsule__date">Écrite le 11/08/2026 · Ouverte le 09/11/2026</p>
+                <h1 class="capsule__titre"><?= htmlspecialchars($capsule['titre']) ?></h1>
+                <p class="capsule__meta">De <?= htmlspecialchars($capsule['auteur']) ?> · Pour <?= htmlspecialchars($capsule['destinataire']) ?></p>
+                <p class="capsule__message"><?= $ouverte ? htmlspecialchars($capsule['message']) :'<img src="/assets/img/gribouillis.svg" alt="message caché">' ?></p>
+                <p class="capsule__date">Écrite le <?= date('d/m/Y', strtotime($capsule['date_creation'])) ?></p>
             </article>
 
             <div class="carte">
-                <p class="carte__petit">Ouverte le</p>
-                <p class="carte__grand">9 novembre</p>
-                <p class="carte__moyen">2026</p>
-                <p class="carte__texte">Lina a écrit ce message le 11 août 2026.</p>
+                <p class="carte__petit"><?= $ouverte ? 'Ouverte le' : 'Encore' ?></p>
+                <p class="carte__grand"><?= $ouverte ? date('d/m/Y', strtotime($capsule['date_ouverture'])) : timeLeft($capsule['date_ouverture']) ?> </p>
+                <p class="carte__moyen"><?= $ouverte ? '' : ' avant l’ouverture' ?></p>
+                <p class="carte__texte"><?= $ouverte ? htmlspecialchars($capsule['auteur']).' a écrit ce message le '.date('d/m/Y', strtotime($capsule['date_creation'])).'.' : 'Le message de '.htmlspecialchars($capsule['auteur']).' sera lisible le '.date('d/m/Y', strtotime($capsule['date_ouverture'])).'.'?></p>
             </div>
-        <?php } else { ?>
-            <article class="capsule capsule--scellee capsule--defi capsule--grande">
-                <div class="capsule__badges">
-                    <span class="capsule__theme">Défi</span>
-                    <span class="capsule__etat">Scellée</span>
-                </div>
-                <h1 class="capsule__titre">Défi : 30 jours de code</h1>
-                <p class="capsule__meta">De Sara · Pour Hugo</p>
-                <img src="/assets/img/gribouillis.svg" alt="Message scellé" class="capsule__gribouillis">
-                <p class="capsule__restant">S’ouvre dans 10 jours</p>
-                <p class="capsule__date">Écrite le 19/11/2026 · Ouverture le 19/12/2026</p>
-            </article>
-
-            <div class="carte">
-                <p class="carte__petit">Encore</p>
-                <p class="carte__grand">10</p>
-                <p class="carte__moyen">jours avant l’ouverture</p>
-                <p class="carte__texte">Le message de Sara sera lisible le 19 décembre 2026.</p>
-            </div>
-        <?php } ?>
     </div>
+    <?php endif ?>
 </section>
 
 <?php
